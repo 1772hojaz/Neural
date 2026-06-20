@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeuroVital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  {% block extra_head %}{% endblock %}
+  </head>
+<body class="bg-gray-100 text-gray-900">
+  <nav class="bg-white shadow p-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="/" class="font-bold text-xl">NeuroVital</a>
+      <div>
+        <a href="/patients/" class="mr-4">Patients</a>
+        <a href="/alerts/" class="mr-4">Alerts</a>
+        {% if user.is_authenticated %}
+          <span class="text-sm">{{ user.get_full_name }}</span>
+        {% else %}
+          <a href="/accounts/login/">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto py-8 px-4">
+    {% for message in messages %}
+      <div class="mb-4 p-3 rounded {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

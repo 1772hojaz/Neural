@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+  <div class="bg-white rounded-lg shadow p-4">
+    <p class="text-gray-600 text-sm">Total Patients</p>
+    <p class="text-3xl font-bold">{{ total_patients }}</p>
+  </div>
+  <div class="bg-white rounded-lg shadow p-4">
+    <p class="text-gray-600 text-sm">Baseline Established</p>
+    <p class="text-3xl font-bold">{{ baseline_established }}</p>
+  </div>
+  <div class="bg-white rounded-lg shadow p-4">
+    <p class="text-gray-600 text-sm">Assessments This Month</p>
+    <p class="text-3xl font-bold">{{ total_assessments }}</p>
+  </div>
+  <div class="bg-red-50 rounded-lg shadow p-4 border-l-4 border-red-600">
+    <p class="text-gray-600 text-sm">Unread Alerts</p>
+    <p class="text-3xl font-bold text-red-600">{{ unread_alerts }}</p>
+    {% if critical_alerts %}<p class="text-xs text-red-600">{{ critical_alerts }} critical</p>{% endif %}
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Recent Assessments -->
+  <div class="lg:col-span-2">
+    <div class="bg-white rounded-lg shadow p-4">
+      <h2 class="text-lg font-bold mb-4">Recent Assessments</h2>
+      {% if recent_assessments %}
+      <div class="space-y-3">
+        {% for a in recent_assessments %}
+        <div class="p-3 border rounded hover:bg-gray-50">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="font-semibold">{{ a.patient.first_name }} {{ a.patient.last_name }}</p>
+              <p class="text-xs text-gray-600">{{ a.assessment_date|date:"M d, Y H:i" }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-bold">{{ a.normalized_score|floatformat:0 }}</p>
+              <p class="text-xs 
+                {% if a.status == 'NORMAL' %}text-green-600
+                {% elif a.status == 'MONITOR' %}text-yellow-600
+                {% elif a.status == 'CHANGE' %}text-orange-600
+                {% elif a.status == 'REFER' %}text-red-600{% endif %}">
+                {{ a.get_status_display }}
+              </p>
+            </div>
+          </div>
+          <a href="{% url 'assessment-results' a.id %}" class="text-blue-600 text-xs mt-2 inline-block">View →</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-gray-600">No recent assessments.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- My Patients (Quick Links) -->
+  <div>
+    <div class="bg-white rounded-lg shadow p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold">My Patients</h2>
+        <a href="{% url 'patient-list' %}" class="text-blue-600 text-xs">View All →</a>
+      </div>
+      {% if patients %}
+      <div class="space-y-2">
+        {% for p in patients|slice:":5" %}
+        <a href="{% url 'patient-detail' p.patient_id %}" class="block p-2 border rounded hover:bg-gray-50 text-sm">
+          <p class="font-semibold">{{ p.patient_id }}</p>
+          <p class="text-xs text-gray-600">{{ p.first_name }} {{ p.last_name }}</p>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-gray-600 text-sm">No patients assigned.</p>
+      {% endif %}
+      <a href="{% url 'patient-create' %}" class="block mt-3 bg-blue-600 text-white text-center py-2 rounded hover:bg-blue-700 text-sm">+ Register Patient</a>
+    </div>
+  </div>
+</div>
+
+<!-- Alerts Section -->
+{% if unread_alerts > 0 %}
+<div class="mt-6 bg-red-50 border-l-4 border-red-600 rounded-lg p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-bold text-red-800">{{ unread_alerts }} Unread Alert{% if unread_alerts != 1 %}s{% endif %}</h2>
+    <a href="{% url 'alert-list' %}" class="text-red-600 hover:text-red-800">View All</a>
+  </div>
+  <p class="text-sm text-gray-700">Please review and take appropriate action on pending alerts.</p>
+</div>
+{% endif %}
+{% endblock %}

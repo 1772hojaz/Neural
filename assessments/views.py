@@ -8,6 +8,7 @@ from django.db.models import Avg, Q
 from patients.models import Patient, CHWProfile
 from .models import Assessment, Baseline
 from alerts.models import Alert
+from alerts import notifications as alert_notifications
 from .forms import AssessmentForm
 from .scoring import NeuroScoreCalculator
 
@@ -73,7 +74,16 @@ def run_assessment(request, patient_id):
                     
                     # Generate alert if significant deviation
                     if assessment.deviation_percent > 15:
-                        create_alert_for_assessment(assessment)
+                                # create alert and notify
+                                create_alert_for_assessment(assessment)
+                                # Attempt to notify CHW and caregiver via configured channels
+                                try:
+                                    latest_alert = Alert.objects.filter(assessment=assessment).order_by('-created_at').first()
+                                    if latest_alert:
+                                        alert_notifications.notify_on_alert(latest_alert)
+                                except Exception:
+                                    # Do not block assessment save on notification failure
+                                    pass
             
             messages.success(request, "Assessment completed successfully.")
             return redirect('assessment-results', assessment_id=assessment.id)

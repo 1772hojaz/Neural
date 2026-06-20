@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">{% if form.instance.patient_id %}Edit Patient{% else %}Register New Patient{% endif %}</h1>
+
+<div class="max-w-2xl bg-white rounded-lg shadow p-6">
+  <form method="post" class="space-y-6">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">Patient ID *</label>
+        {{ form.patient_id }}
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Gender *</label>
+        {{ form.gender }}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">First Name *</label>
+        {{ form.first_name }}
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Last Name *</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">Date of Birth *</label>
+        {{ form.date_of_birth }}
+      </div>
+    </div>
+
+    <fieldset class="border-t pt-4">
+      <legend class="font-semibold mb-4">Location</legend>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Village *</label>
+          {{ form.village }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">District *</label>
+          {{ form.district }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Province *</label>
+          {{ form.province }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="border-t pt-4">
+      <legend class="font-semibold mb-4">Contact Information</legend>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Phone Number *</label>
+          {{ form.phone_number }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="border-t pt-4">
+      <legend class="font-semibold mb-4">Caregiver Information</legend>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Caregiver Name *</label>
+          {{ form.caregiver_name }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Relationship *</label>
+          {{ form.caregiver_relation }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Caregiver Phone *</label>
+        {{ form.caregiver_phone }}
+      </div>
+    </fieldset>
+
+    <fieldset class="border-t pt-4">
+      <legend class="font-semibold mb-4">Injury & Treatment Details</legend>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Injury Date *</label>
+          {{ form.injury_date }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Injury Mechanism *</label>
+          {{ form.injury_mechanism }}
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Surgery Date</label>
+          {{ form.surgery_date }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Surgery Type</label>
+          {{ form.surgery_type }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="border-t pt-4">
+      <legend class="font-semibold mb-4">Medications</legend>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Medication 1</label>
+          {{ form.medication_1 }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Dose</label>
+          {{ form.medication_1_dose }}
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Medication 2</label>
+          {{ form.medication_2 }}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Dose</label>
+          {{ form.medication_2_dose }}
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="border-t pt-4 flex gap-4">
+      <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Save Patient</button>
+      <a href="{% url 'patient-list' %}" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<style>
+  input[type="text"], input[type="email"], input[type="phone"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="phone"]:focus, input[type="date"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+</style>
+{% endblock %}

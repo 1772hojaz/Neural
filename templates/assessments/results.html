@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Assessment Results</h1>
+
+<div class="bg-white rounded shadow p-4 mb-4">
+  <h2 class="text-lg">Patient: {{ assessment.patient.first_name }} {{ assessment.patient.last_name }} ({{ assessment.patient.patient_id }})</h2>
+  <p class="mt-2">Neuro Score: <strong>{{ assessment.normalized_score|floatformat:1 }}</strong></p>
+  <p>Status: <span class="px-2 py-1 rounded {{ assessment.status|lower }}">{{ assessment.get_status_display }}</span></p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="bg-white rounded shadow p-4">
+    <h3 class="font-semibold">Individual Scores</h3>
+    <ul class="mt-2 list-disc list-inside">
+      <li>Reaction Time: {{ assessment.reaction_time_score|floatformat:1 }}</li>
+      <li>Speech Latency: {{ assessment.speech_latency_score|floatformat:1 }}</li>
+      <li>Gait: {{ assessment.gait_score|floatformat:1 }}</li>
+      <li>Memory: {{ assessment.memory_score|floatformat:1 }}</li>
+      <li>Facial Symmetry: {{ assessment.facial_symmetry_score|floatformat:1 }}</li>
+    </ul>
+  </div>
+
+  <div class="bg-white rounded shadow p-4">
+    <h3 class="font-semibold">Baseline Comparison</h3>
+    {% if baseline %}
+      <p>Deviation: {{ assessment.deviation_percent|floatformat:1 }}%</p>
+    {% else %}
+      <p class="text-sm text-gray-600">Baseline not yet established (need first 3 assessments).</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if alerts %}
+  <div class="mt-6">
+    <h3 class="font-semibold">Alerts</h3>
+    <ul>
+      {% for a in alerts %}
+        <li class="bg-red-50 border-l-4 border-red-400 p-2 my-2">{{ a.severity }} - {{ a.message }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<div class="mt-6">
+  <a href="/assessments/history/{{ assessment.patient.patient_id }}/" class="text-sm text-gray-600">View history</a>
+</div>
+
+{% endblock %}

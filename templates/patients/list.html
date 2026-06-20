@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-3xl font-bold mb-4">My Patients</h1>
+  
+  <div class="flex gap-4 mb-4">
+    <input type="search" id="search-input" placeholder="Search patient ID or name..." class="flex-1 px-4 py-2 border rounded-lg">
+    <a href="{% url 'patient-create' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add Patient</a>
+  </div>
+</div>
+
+{% if patients %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for patient in patients %}
+  <div class="bg-white rounded-lg shadow p-4 hover:shadow-lg transition">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-lg font-semibold">{{ patient.first_name }} {{ patient.last_name }}</h3>
+      <span class="text-xs bg-gray-200 px-2 py-1 rounded">{{ patient.patient_id }}</span>
+    </div>
+    
+    <div class="text-sm text-gray-600 mb-3">
+      <p><strong>Age:</strong> {{ patient.age }} years</p>
+      <p><strong>Village:</strong> {{ patient.village }}, {{ patient.district }}</p>
+      <p><strong>Status:</strong> {% if patient.baseline_established %}<span class="text-green-600">Baseline Established</span>{% else %}<span class="text-yellow-600">Baseline Pending</span>{% endif %}</p>
+    </div>
+    
+    <div class="flex gap-2">
+      <a href="{% url 'patient-detail' patient.patient_id %}" class="flex-1 bg-gray-100 hover:bg-gray-200 text-center px-3 py-2 rounded text-sm">View</a>
+      <a href="{% url 'run-assessment' patient.patient_id %}" class="flex-1 bg-green-600 hover:bg-green-700 text-white text-center px-3 py-2 rounded text-sm">Assess</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
+  <p class="text-gray-700">No patients yet. <a href="{% url 'patient-create' %}" class="text-blue-600 underline">Create one</a></p>
+</div>
+{% endif %}
+
+<script>
+  document.getElementById('search-input').addEventListener('keyup', function() {
+    const query = this.value.toLowerCase();
+    document.querySelectorAll('[data-patient]').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+</script>
+{% endblock %}

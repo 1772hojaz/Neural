@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Run Assessment for {{ patient.first_name }} {{ patient.last_name }}</h1>
+
+<form method="post" enctype="multipart/form-data" id="assessment-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="mt-4">
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Submit Assessment</button>
+    <a href="/patients/{{ patient.patient_id }}/" class="ml-2 text-sm text-gray-600">Back</a>
+  </div>
+</form>
+
+<div class="mt-8">
+  <h2 class="text-lg font-semibold">Test helpers (mobile only)</h2>
+  <p class="text-sm text-gray-600">Use the phone to run reaction, speech, gait, memory, and facial tests. This prototype provides basic form fields to accept results.</p>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/assessment.js"></script>
+<script src="/static/js/microphone.js"></script>
+<script src="/static/js/accelerometer.js"></script>
+<script src="/static/js/camera.js"></script>
+{% endblock %}
