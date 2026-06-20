@@ -1,0 +1,18 @@
+{
+  "name": "neurovital",
+  "version": "1.0.0",
+  "description": "NeuroVital - TBI Monitoring for Rural Communities",
+  "scripts": {
+    "dev": "python manage.py runserver",
+    "tailwind": "tailwindcss -i ./static/css/input.css -o ./static/css/tailwind.css --watch",
+    "build-css": "tailwindcss -i ./static/css/input.css -o ./static/css/tailwind.css --minify"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.1",
+    "htmx.org": "^1.9.10",
+    "font-awesome": "^6.5.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.6"
+  }
+}

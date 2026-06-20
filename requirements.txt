@@ -1,0 +1,16 @@
+Django==5.0.0
+djangorestframework==3.14.0
+psycopg2-binary==2.9.9
+python-decouple==3.8
+twilio==8.10.0
+whitenoise==6.6.0
+django-crispy-forms==2.1
+crispy-tailwind==0.5.0
+Pillow==10.1.0
+django-cors-headers==4.3.1
+celery==5.3.4
+redis==5.0.1
+requests==2.31.0
+numpy==1.26.3
+opencv-python==4.8.1.78
+librosa==0.10.0
